@@ -26,15 +26,31 @@ if you want to get coffee with me or otherwise meet me email me at hazel@hjelfma
 
 <div class="page-container">
   <main class="main-content">
-  
-<ul class="list-reset">
-{% for post in site.posts %}
-  <div class="post-item">
-    <a href="{{ post.url }}">{{ post.title }}</a>
-    <span class="post-date">{{ post.date | date: "%d %b, %Y" }}</span>
-  </div>
-{% endfor %}
-</ul>
+    <h2 class="menu-section-heading">writing &amp; essays</h2>
+    <ul class="post-menu">
+    {% for post in site.posts %}
+      {% assign raw_excerpt = post.excerpt | strip_html | strip_newlines | strip %}
+      {% if raw_excerpt.size < 60 %}
+        {% assign paragraphs = post.content | split: '<p>' %}
+        {% if paragraphs.size > 1 %}
+          {% assign raw_excerpt = paragraphs[1] | split: '</p>' | first | strip_html | strip_newlines | strip %}
+        {% else %}
+          {% assign raw_excerpt = post.content | strip_html | strip_newlines | strip %}
+        {% endif %}
+      {% endif %}
+      <li class="post-item">
+        <div class="menu-row">
+          <span class="fancy">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </span>
+          <span class="fancydate">{{ post.date | date: "%d %b, %Y" }}</span>
+        </div>
+        {% if raw_excerpt != "" %}
+        <p class="post-snippet">{{ raw_excerpt | truncatewords: 22 }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ul>
   </main>
 
   <aside class="sidebar">
@@ -43,11 +59,9 @@ if you want to get coffee with me or otherwise meet me email me at hazel@hjelfma
       <ul>
         <li><a href="https://www.amaranthineshards.com" target="_blank" rel="noopener">amaranthine shards</a> &mdash; hemlock</li>
         <li><a href="https://vivianrogers.me/" target="_blank" rel="noopener">vivian</a></li>
-          <li><a href="https://chellipse.xyz/" target="_blank" rel="noopener">chell</a></li>
+        <li><a href="https://chellipse.xyz/" target="_blank" rel="noopener">chell</a></li>
       </ul>
     </section>
-
-
   </aside>
 </div>
 <script>

@@ -1,8 +1,7 @@
 /* =========================================================
    "the butterfly conservatory" — takeout menu theme
-   Drop-in replacement for assets/css/main.css
-   Matches the real markup in index.md: ul.list-reset > li >
-   div.clearfix > div.fancydate + div.fancy > a
+   Supports index.md (.post-menu > li.post-item > .menu-row
+   + .post-snippet) and _layouts/home.html (ul.list-reset)
    ========================================================= */
 
 :root {
@@ -12,6 +11,7 @@
     --menu-paper: #fffdf8;
     --menu-gold: #c9a227;
     --menu-ink: #221a14;
+    --menu-muted: #5c4b40;
     --menu-font: "PT Serif", Georgia, "Times New Roman", serif;
     --menu-display: "Cinzel", Georgia, serif;
 }
@@ -24,14 +24,33 @@ body {
     font-family: var(--menu-font);
     line-height: 1.5;
     margin: 0 auto;
-    max-width: 800px;
-    padding: 50px 20px;
+    max-width: 880px;
+    /* slight extra left margin/padding for readability */
+    padding: 40px 24px 50px 36px;
     overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* ---------- header: single-line site title ---------- */
+
+.site-wrapper {
+    width: 100%;
+    padding-left: 0.25rem;
+}
+
+.site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1.5rem;
+    border-bottom: 6px double var(--menu-red);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
 }
 
 h1 {
     font-family: var(--menu-display);
-    font-size: 2.4rem;
+    font-size: clamp(1.25rem, 3.6vw, 2.2rem);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--menu-red);
@@ -40,6 +59,39 @@ h1 {
     padding-bottom: 0.6rem;
     margin-bottom: 1.5rem;
     text-align: center;
+}
+
+.site-header h1.site-heading {
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+    line-height: 1.15;
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+}
+
+.site-title {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--menu-red);
+    text-decoration: none;
+}
+
+.site-title:hover {
+    color: var(--menu-red-dark);
+    text-decoration: none;
+}
+
+.site-nav {
+    flex: 0 0 auto;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
 }
 
 /* bio paragraphs above the list — plain menu-paper text, no banding
@@ -139,34 +191,59 @@ a:hover {
 
 /* ---------- the menu: post list ---------- */
 
+.menu-section-heading {
+    font-family: var(--menu-display);
+    font-size: 1rem;
+    text-transform: lowercase;
+    letter-spacing: 0.08em;
+    color: var(--menu-red);
+    margin: 0 0 0.6rem 0.25rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--menu-gold);
+}
+
+ul.post-menu,
 ul.list-reset {
     list-style: none;
-    margin: 1.5rem 0;
+    margin: 0.5rem 0 1.5rem;
     padding: 0;
     border: 2px solid var(--menu-red);
+    outline: 1px solid var(--menu-gold);
+    outline-offset: -5px;
     background: var(--menu-paper);
 }
 
+ul.post-menu li,
 ul.list-reset li {
-    border-bottom: 1px dashed rgba(163, 31, 31, 0.4);
+    border-bottom: 1px dashed rgba(163, 31, 31, 0.38);
+    padding: 0.7rem 1rem 0.75rem 1.25rem;
+    transition: background-color 0.15s ease;
 }
 
+ul.post-menu li:last-child,
 ul.list-reset li:last-child {
     border-bottom: none;
 }
 
+ul.post-menu li:nth-child(odd),
 ul.list-reset li:nth-child(odd) {
-    background: rgba(163, 31, 39, 0.035);
+    background: rgba(163, 31, 31, 0.035);
 }
 
-/* override the col-6 float grid: lay the row out as
-   [title][dotted leader][date], like a menu line item */
+ul.post-menu li:hover,
+ul.list-reset li:hover {
+    background: rgba(201, 162, 39, 0.09);
+}
+
+/* menu row: [title][dotted leader][date] */
+.menu-row,
 .clearfix {
     display: flex !important;
     align-items: baseline;
     width: 100%;
     float: none !important;
-    padding: 0.5rem 0rem;
+    padding: 0.1rem 0;
+    gap: 0.25rem;
 }
 
 .clearfix::before,
@@ -188,17 +265,18 @@ ul.list-reset li:nth-child(odd) {
 }
 
 .fancy a {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
+    font-size: 1.02rem;
 }
 
 .fancy::after {
     content: "";
     flex: 1 1 auto;
-    border-bottom: 2px dotted var(--menu-red);
+    border-bottom: 2px dotted rgba(163, 31, 31, 0.55);
     margin: 0 0.5rem;
     transform: translateY(-4px);
     min-width: 1rem;
@@ -212,23 +290,47 @@ ul.list-reset li:nth-child(odd) {
     float: none !important;
     text-align: right !important;
     padding: 0 !important;
+    font-family: "Inconsolata", monospace;
+    font-size: 0.9rem;
     font-weight: 700;
     color: var(--menu-red-dark);
     white-space: nowrap;
 }
 
-@media (max-width: 480px) {
+/* article snippet tucked below each menu line item */
+.post-snippet {
+    margin: 0.25rem 0 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid rgba(163, 31, 31, 0.22);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--menu-muted);
+    font-style: italic;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 28px 16px 40px 20px;
+    }
+    ul.post-menu li,
+    ul.list-reset li {
+        padding: 0.65rem 0.8rem 0.7rem 1rem;
+    }
+    .menu-row,
     .clearfix {
         flex-wrap: wrap;
     }
     .fancy {
         flex-basis: 100%;
     }
+    .fancy::after {
+        display: none;
+    }
     .fancydate {
         flex-basis: 100%;
         text-align: left !important;
-        font-size: 0.85rem;
-        opacity: 0.8;
+        font-size: 0.82rem;
+        opacity: 0.85;
     }
 }
 
@@ -247,68 +349,67 @@ ul.list-reset li:nth-child(odd) {
 
 /* Container Layout */
 .page-container {
-  display: flex;
-  flex-direction: row;
-  gap: 2.5rem;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    gap: 2.25rem;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.75rem 0 0.75rem 0.25rem;
 }
 
 /* Main Post / Bio Section */
 .main-content {
-  flex: 2;
-  min-width: 0;
+    flex: 2.2;
+    min-width: 0;
 }
 
 /* Sidebar Styling */
 .sidebar {
-  flex: 1;
-  min-width: 220px;
-  border-left: 1px solid currentColor;
-  padding-left: 1.5rem;
-  font-size: 0.9em;
+    flex: 1;
+    min-width: 195px;
+    border-left: 1px solid rgba(163, 31, 31, 0.4);
+    padding-left: 1.4rem;
+    font-size: 0.9em;
 }
 
 .sidebar h3 {
-  font-size: 1em;
-  font-weight: bold;
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-  text-transform: lowercase;
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    text-transform: lowercase;
 }
 
 .sidebar section {
-  margin-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .sidebar ul {
-  list-style-type: none;
-  padding-left: 0;
-  margin: 0;
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
 }
 
 .sidebar li {
-  margin-bottom: 0.4rem;
-  line-height: 1.4;
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
 }
 
 .sidebar a {
-  color: inherit;
-  text-decoration: underline;
+    color: inherit;
+    text-decoration: underline;
 }
 
 /* Mobile Responsive adjustment */
 @media (max-width: 768px) {
-  .page-container {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .sidebar {
-    border-left: none;
-    border-top: 1px solid currentColor;
-    padding-left: 0;
-    padding-top: 1.5rem;
-  }
+    .page-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .sidebar {
+        border-left: none;
+        border-top: 1px solid rgba(163, 31, 31, 0.4);
+        padding-left: 0;
+        padding-top: 1.25rem;
+    }
 }
-

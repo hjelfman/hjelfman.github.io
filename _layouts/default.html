@@ -14,7 +14,7 @@
 		<link rel="icon" type="image/png" href="/favicon.png">
         {% seo title=false %}
 
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata|PT+Sans">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata|PT+Sans|PT+Serif|Cinzel">
         <link href="https://unpkg.com/basscss@8.0.2/css/basscss.min.css" rel="stylesheet">
 
         <link rel="stylesheet" type="text/css" href="{{ '/assets/css/main.css' | relative_url }}">
@@ -52,30 +52,30 @@
     </head>
 
     <body>
-        <div class="max-width-3 mx-auto">
-            <div class="clearfix">
-                <div class="col col-6">
-                    <h1>
-                        <a href="{{ '/' | relative_url }}" class="site-title">
-                            {{ site.title }}
-                        </a>
-                    </h1>
-                </div>
+        <div class="site-wrapper mx-auto">
+            <header class="site-header">
+                <h1 class="site-heading">
+                    <a href="{{ '/' | relative_url }}" class="site-title">
+                        {{ site.title }}
+                    </a>
+                </h1>
 
-                <div class="col col-6">
-                    <ul class="list-reset right-align">
+                {% if site.data.navigation.size > 0 %}
+                <nav class="site-nav" aria-label="Main navigation">
+                    <ul class="nav-list right-align">
                         {% for entry in site.data.navigation %}
                             <li class="inline-block mr1">
-                                <a href="{{ entry.url | header_link }}" class="navigation-item fancy">
+                                <a href="{{ entry.url | header_link }}" class="navigation-item">
                                     {{ entry.title }}
                                 </a>
                             </li>
                         {% endfor %}
                     </ul>
-                </div>
-            </div>
+                </nav>
+                {% endif %}
+            </header>
 
-            <div class="border-top">
+            <div class="site-content">
                 {{ content }}
             </div>
         </div>

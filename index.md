@@ -5,9 +5,9 @@ title: hjelfman
 
 hi! my name is hazel! i currently live in new york city and work in the chemicals industry. in my free time i read, write, run, boulder, cook, and go to shows. some of my writing is below.
 
-currently reading: working, the search for modern china 
+currently reading: a perfect vacuum
 
-currently cooking: brown butter rice crispies
+currently cooking: pistachio craisin cardamom cookies
 
 currently bouldering: v4  
 
@@ -27,17 +27,40 @@ if you want to get coffee with me or otherwise meet me email me at hazel@hjelfma
 <div class="page-container">
   <main class="main-content">
     <h2 class="menu-section-heading">writing &amp; essays</h2>
-        {::nomarkdown} <ul class="menu-list"> {% for post in site.posts %} {%- assign raw = post.excerpt -%} {%- if raw contains "<figure" -%} {%- assign fig_parts = raw | split: "<figure" -%} {%- assign raw = fig_parts\[0\] -%} {%- for part in fig_parts offset: 1 -%} {%- if part contains "</figure>" -%} {%- assign fig_end = part | split: "</figure>" | first | append: "</figure>" -%} {%- assign rest = part | remove_first: fig_end -%} {%- assign raw = raw | append: " " | append: rest -%} {%- endif -%} {%- endfor -%} {%- endif -%} {%- assign snippet = raw | replace: "<img", " <img" | strip_html | normalize_whitespace -%} {%- if snippet contains "!\[" -%} {%- assign img_parts = snippet | split: "!\[" -%} {%- assign snippet = img_parts\[0\] -%} {%- for part in img_parts offset: 1 -%} {%- if part contains "\](" and part contains ")" -%} {%- assign md_img = part | split: ")" | first | append: ")" -%} {%- assign rest = part | remove_first: md_img -%} {%- assign snippet = snippet | append: " " | append: rest -%} {%- else -%} {%- assign snippet = snippet | append: "!\[" | append: part -%} {%- endif -%} {%- endfor -%} {%- assign snippet = snippet | normalize_whitespace -%} {%- endif -%} {%- if snippet == "" -%} {%- assign body = post.content -%} {%- if body contains "<figure" -%} {%- assign fig_parts = body | split: "<figure" -%} {%- assign body = fig_parts\[0\] -%} {%- for part in fig_parts offset: 1 -%} {%- if part contains "</figure>" -%} {%- assign fig_end = part | split: "</figure>" | first | append: "</figure>" -%} {%- assign rest = part | remove_first: fig_end -%} {%- assign body = body | append: " " | append: rest -%} {%- endif -%} {%- endfor -%} {%- endif -%} {%- if body contains "<p>" -%} {%- assign paragraphs = body | split: "<p>" -%} {%- for p in paragraphs offset: 1 -%} {%- assign text = p | split: "</p>" | first | replace: "<img", " <img" | strip_html | normalize_whitespace -%} {%- if text contains "!\[" -%} {%- assign img_parts = text | split: "!\[" -%} {%- assign text = img_parts\[0\] -%} {%- for part in img_parts offset: 1 -%} {%- if part contains "\](" and part contains ")" -%} {%- assign md_img = part | split: ")" | first | append: ")" -%} {%- assign rest = part | remove_first: md_img -%} {%- assign text = text | append: " " | append: rest -%} {%- else -%} {%- assign text = text | append: "!\[" | append: part -%} {%- endif -%} {%- endfor -%} {%- assign text = text | normalize_whitespace -%} {%- endif -%} {%- if text != "" -%} {%- assign snippet = text -%} {%- break -%} {%- endif -%} {%- endfor -%} {%- endif -%} {%- endif -%} <li class="menu-item"> <div class="menu-row"> <a class="menu-title" href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="menu-leader" aria-hidden="true"></span> <time class="menu-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time> </div> {%- if snippet != "" %} <p class="menu-snippet">{{ snippet | truncatewords: 22 }}</p> {%- endif %} </li> {% endfor %} </ul> {:/nomarkdown}
+    <ul class="post-menu">
+    {% for post in site.posts %}
+      {% assign raw_excerpt = post.excerpt | strip_html | strip_newlines | strip %}
+      {% if raw_excerpt.size < 60 %}
+        {% assign paragraphs = post.content | split: '<p>' %}
+        {% if paragraphs.size > 1 %}
+          {% assign raw_excerpt = paragraphs[1] | split: '</p>' | first | strip_html | strip_newlines | strip %}
+        {% else %}
+          {% assign raw_excerpt = post.content | strip_html | strip_newlines | strip %}
+        {% endif %}
+      {% endif %}
+      <li class="post-item">
+        <div class="menu-row">
+          <span class="fancy">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </span>
+          <span class="fancydate">{{ post.date | date: "%d %b, %Y" }}</span>
+        </div>
+        {% if raw_excerpt != "" %}
+        <p class="post-snippet">{{ raw_excerpt | truncatewords: 22 }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ul>
   </main>
 
   <aside class="sidebar">
     <section>
       <h3>cool links</h3>
       <ul>
-        <li><a href="https://www.amaranthineshards.com" target="_blank" rel="noopener">hemlock</a></li>
+        <li><a href="https://www.amaranthineshards.com" target="_blank" rel="noopener">amaranthine shards</a> &mdash; hemlock</li>
         <li><a href="https://vivianrogers.me/" target="_blank" rel="noopener">vivian</a></li>
         <li><a href="https://chellipse.xyz/" target="_blank" rel="noopener">chell</a></li>
-        <li><a href="https://synestheizure.net" target="_blank" rel="noopener">jess</a></li>
+        <li><a href="https://synestheizure.net/" target="_blank" rel="noopener">jess</a></li>
       </ul>
     </section>
   </aside>

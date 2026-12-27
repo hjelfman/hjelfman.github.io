@@ -19,15 +19,16 @@
 
         <link rel="stylesheet" type="text/css" href="{{ '/assets/css/main.css' | relative_url }}">
 		<meta name="twitter:image" content="https://hjelfman.com/twittersquare.png">
-		<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js"> </script>
 		<script>
-		  window.MathJax = {
-		    tex: {
-		      inlineMath: [['$', '$'], ['\\(', '\\)']],
-		      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-		    }
-		  };
-		</script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>                 
         <script>
             function destroy() {
                 var elements = ["html", "body", "h1", "h2", "h3", "h4", "h5", "h6", "h7", "div", "p", "a", "button", "img", "footer"];

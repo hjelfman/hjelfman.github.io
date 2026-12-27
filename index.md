@@ -128,6 +128,7 @@ if you want to get coffee with me or otherwise meet me email me at hazel@hjelfma
         <li><a href="https://www.amaranthineshards.com" target="_blank" rel="noopener">amaranthine shards</a> &mdash; hemlock</li>
         <li><a href="https://vivianrogers.me/" target="_blank" rel="noopener">vivian</a></li>
         <li><a href="https://chellipse.xyz/" target="_blank" rel="noopener">chell</a></li>
+        <li><a href="https://synestheizure.net" target="_blank" rel="noopener">jess</a></li>
       </ul>
     </section>
   </aside>
